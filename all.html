@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tufanganj Pharmacy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#1dd1a1;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    background:#0f9b8e;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+header h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:17px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    background:#16c79a;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    padding:10px 0;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center; /* CENTER NAVBAR */
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    list-style:none;
+    padding:0 15px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.1);
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:500;
+    transition:0.3s;
+    display:block;
+}
+
+nav ul li a:hover{
+    background:white;
+    color:#0f9b8e;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    background:linear-gradient(to bottom,#e8fff9,#ffffff);
+    text-align:center;
+    padding:70px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    color:#0f9b8e;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+    width:92%;
+    max-width:1200px;
+    margin:30px auto;
+    background:white;
+    border-radius:20px;
+    padding:50px 30px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+section h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#0f9b8e;
+    font-size:34px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#f8fffd;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:contain;
+    background:#f5f5f5;
+    border-radius:12px;
+    padding:5px;
+}
+
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:340px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+
+
+.shop_gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:15px;
+    background:#f8fffd;
+    padding:5px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+    text-align:center;
+    background:#e8fff9;
+    padding:30px;
+    border-radius:15px;
+}
+
+.contact p{
+    margin-bottom:12px;
+    font-size:17px;
+}
+
+/* =========================
+   MAP
+========================= */
+
+iframe{
+    width:100%;
+    height:320px;
+    border:none;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#0f9b8e;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* =========================
+   BOOKING BUTTON
+========================= */
+
+.booking{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    padding:15px 22px;
+    border-radius:50px;
+    font-weight:600;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.booking:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+   TABLET VIEW
+========================= */
+
+@media(max-width:1024px){
+
+    header h1{
+        font-size:34px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    section{
+        width:95%;
+        padding:40px 25px;
+    }
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+/* =========================
+   MOBILE VIEW
+========================= */
+
+@media(max-width:768px){
+
+    header{
+        padding:25px 15px;
+    }
+
+    header h1{
+        font-size:28px;
+        line-height:1.4;
+    }
+
+    header p{
+        font-size:15px;
+    }
+
+    .hero{
+        padding:50px 15px;
+    }
+
+    .hero h1{
+        font-size:30px;
+        line-height:1.3;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    section{
+        width:95%;
+        padding:35px 15px;
+        margin:20px auto;
+    }
+
+    section h2{
+        font-size:26px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .gallery img{
+        height:auto;
+    }
+
+    .contact p{
+        font-size:14px;
+        word-break:break-word;
+    }
+
+    iframe{
+        height:250px;
+    }
+
+    .booking{
+        bottom:15px;
+        right:15px;
+        padding:12px 18px;
+        font-size:14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>M/S TUFANGANJ PHARMACY</h1>
+    <p>Prop: Umma Rumana Khatun</p>
+    <p>Your Trusted Online & Offline Pharmacy</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctor">Doctor</a></li>
+        <li><a href="#shop">Medical Shop</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="hero" id="home">
+    <h1>Welcome to Tufanganj Pharmacy</h1>
+    <p>All types of genuine medicines and healthcare products available.</p>
+</div>
+
+<section id="about">
+
+    <h2>About Us</h2>
+
+    <p style="text-align:center; max-width:800px; margin:auto; line-height:1.8;">
+        Tufanganj Pharmacy provides trusted medicines and healthcare products to customers.
+        We focus on quality medicines, affordable prices, and customer satisfaction.
+    </p>
+
+</section>
+
+<section id="services">
+
+    <h2>Our Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>💊 Medicines</h3>
+            <p>All branded and generic medicines available.</p>
+        </div>
+
+        <div class="card">
+            <h3>🚚 Home Delivery</h3>
+            <p>Fast medicine delivery in nearby areas.</p>
+        </div>
+
+        <div class="card">
+            <h3>👨‍⚕️ Doctor Consultation</h3>
+            <p>Doctor advice available for patients.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="doctor">
+
+    <h2>Doctor</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img src="image/doctor1.jpg" alt="Doctor">
+
+            <h3>Dr. Devi Shetty</h3>
+
+            <p>MBBS, MS, FRCS</p>
+
+            <p>Experienced doctor providing quality healthcare services.</p>
+
+        </div>
+
+        <div class="card">
+
+            <img src="image/doctor2.jpg" alt="Doctor">
+
+            <h3>Dr. Consultant</h3>
+
+            <p>General Physician</p>
+
+            <p>Available for patient consultation.</p>
+
+        </div>
+
+        <div class="card">
+
+            <img src="image/doctor3.jpg" alt="Doctor">
+
+            <h3>Dr. Consultant</h3>
+
+            <p>General Physician</p>
+
+            <p>Available for patient consultation.</p>
+
+        </div>
+
+        <div class="card">
+
+            <img src="image/doctor4.jpg" alt="Doctor">
+
+            <h3>Dr. Consultant</h3>
+
+            <p>General Physician</p>
+
+            <p>Available for patient consultation.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="shop">
+
+    <h2>Medical Shop Gallery</h2>
+
+    <div class="gallery">
+
+        <img src="image/pharmacy.jpg" alt="Medical Shop">
+        <img src="image/night.jpg" alt="Medical Shop">
+        <img src="image/shop.jpg" alt="Medical Shop">
+        
+
+    </div>
+
+</section>
+
+
+<section id="contact">
+
+    <h2>Contact Us</h2>
+
+    <div class="contact">
+
+        <p>📞 Phone: +91 94346 89927 / 79080 94369</p>
+
+        <p>📧 Email: tufanganjmedical@gmail.com</p>
+
+        <p>📍 Address: Tufanganj BDO Office Road, Cooch Behar - 736159</p>
+
+        <iframe
+               src="https://maps.google.com/maps?q=Tufanganj%20West%20Bengal&t=&z=15&ie=UTF8&iwloc=&output=embed"
+               width="100%"
+               height="320"
+               style="border:0;"
+               allowfullscreen>
+        </iframe>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Tufanganj Pharmacy | All Rights Reserved</p>
+</footer>
+
+<a class="booking" href="form.php">
+    Booking Patient Seat
+</a>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+    
